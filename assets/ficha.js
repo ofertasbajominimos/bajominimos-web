@@ -30,6 +30,7 @@ function cuandoTxt(iso) {
 function pintarFicha() {
   const p = pct(o), ahora = precioAhora(o), cam = cambio(o), termin = agotada(o) || subio(o);
   $("f-img").src = o.i || ""; $("f-titulo").textContent = o.h1 || o.tf || o.n;
+  $("f-frase").textContent = o.fr || "";
   $("f-amz").textContent = o.tf && o.tf !== (o.h1 || o.tf) ? o.tf : "";
   $("f-cola").textContent = COLAS[o.c] || "Otros"; $("f-marca").textContent = o.m || "";
   $("f-dto").textContent = p >= 5 && !termin ? "-" + p + "%" : ""; $("f-dto").hidden = !(p >= 5 && !termin);
