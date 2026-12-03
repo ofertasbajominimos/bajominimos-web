@@ -121,11 +121,16 @@ function pintarGrafica() {
   // claramente, para que no parezca que el precio de hoy está por debajo del mínimo sin motivo.
   const tram = !cambio(o) && hoyP === o.p ? (o.av || []).find(a => /al tramitar/i.test(a)) : null;
   if (tram) $("resumen").textContent = $("resumen").textContent.replace(/\.$/, "") + ", contando el descuento al tramitar el pedido.";
-  $("cifras4").innerHTML = [[tram ? "Hoy (al tramitar)" : "Hoy", hoyP], ["Mínimo", minV], ["Media", media], ["Máximo", maxV]]
+  // 03/12/2026: lo mismo con «Suscríbete y ahorra» (Keepa tampoco lo registra)
+  const sus = !tram && !cambio(o) && hoyP === o.p && (o.av || []).some(a => /suscr[ií]bete/i.test(a));
+  if (sus) $("resumen").textContent = $("resumen").textContent.replace(/\.$/, "") + ", con Suscríbete y ahorra.";
+  $("cifras4").innerHTML = [[tram ? "Hoy (al tramitar)" : sus ? "Hoy (con suscripción)" : "Hoy", hoyP], ["Mínimo", minV], ["Media", media], ["Máximo", maxV]]
     .map(([t, v]) => `<div><small>${t}</small><b>${euros(v)}</b></div>`).join("");
   $("nota-hist").textContent = (tram ? "Hoy: " + euros(hoyP) + " con el " + tram.replace(/^Descuento de /, "descuento de ").replace(/ el pedido$/, " el pedido") +
       (o.pk ? " (en la ficha de Amazon, " + euros(o.pk) + ")" : "") +
       ". Keepa no registra los descuentos al tramitar el pedido, por eso el precio de hoy queda por debajo de la línea y del mínimo. " : "") +
+    (sus ? "Hoy: " + euros(hoyP) + " con Suscríbete y ahorra" + (o.pk ? " (sin suscripción, " + euros(o.pk) + ")" : "") +
+      ". Keepa no registra el precio de Suscríbete y ahorra, por eso el precio de hoy queda por debajo de la línea y del mínimo. " : "") +
     "Datos desde el " + new Date(primero).toLocaleDateString("es-ES") + ". Precio del vendedor Amazon o del vendedor nuevo más barato. Fuente: Keepa.";
   // cursor
   const tip = $("tip"), cur = $("cur");
