@@ -115,9 +115,16 @@ function pintarGrafica() {
   $("resumen").textContent = dif > 0 ? `Hoy está un ${dif} % por debajo de su precio medio de los últimos ${rangoTxt(desde)}.`
                            : dif < 0 ? `Hoy está un ${-dif} % por encima de su precio medio de los últimos ${rangoTxt(desde)}.`
                            : `Hoy está en su precio medio de los últimos ${rangoTxt(desde)}.`;
-  $("cifras4").innerHTML = [["Hoy", hoyP], ["Mínimo", minV], ["Media", media], ["Máximo", maxV]]
+  // 03/12/2026: el precio de hoy con «descuento al tramitar el pedido» no está en Keepa (Keepa solo ve el precio de la ficha): se dice
+  // claramente, para que no parezca que el precio de hoy está por debajo del mínimo sin motivo.
+  const tram = !cambio(o) && hoyP === o.p ? (o.av || []).find(a => /al tramitar/i.test(a)) : null;
+  if (tram) $("resumen").textContent = $("resumen").textContent.replace(/\.$/, "") + ", contando el descuento al tramitar el pedido.";
+  $("cifras4").innerHTML = [[tram ? "Hoy (al tramitar)" : "Hoy", hoyP], ["Mínimo", minV], ["Media", media], ["Máximo", maxV]]
     .map(([t, v]) => `<div><small>${t}</small><b>${euros(v)}</b></div>`).join("");
-  $("nota-hist").textContent = "Datos desde el " + new Date(primero).toLocaleDateString("es-ES") + ". Precio del vendedor Amazon o del vendedor nuevo más barato. Fuente: Keepa.";
+  $("nota-hist").textContent = (tram ? "Hoy: " + euros(hoyP) + " con el " + tram.replace(/^Descuento de /, "descuento de ").replace(/ el pedido$/, " el pedido") +
+      (o.pk ? " (en la ficha de Amazon, " + euros(o.pk) + ")" : "") +
+      ". Keepa no registra los descuentos al tramitar el pedido, por eso el precio de hoy queda por debajo de la línea y del mínimo. " : "") +
+    "Datos desde el " + new Date(primero).toLocaleDateString("es-ES") + ". Precio del vendedor Amazon o del vendedor nuevo más barato. Fuente: Keepa.";
   // cursor
   const tip = $("tip"), cur = $("cur");
   svg.onmousemove = ev => {
