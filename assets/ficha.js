@@ -29,7 +29,8 @@ function cuandoTxt(iso) {
 
 function pintarFicha() {
   const p = pct(o), ahora = precioAhora(o), cam = cambio(o), termin = agotada(o) || subio(o);
-  $("f-img").src = o.i || ""; $("f-titulo").textContent = o.tf || o.n;
+  $("f-img").src = o.i || ""; $("f-titulo").textContent = o.h1 || o.tf || o.n;
+  $("f-amz").textContent = o.tf && o.tf !== (o.h1 || o.tf) ? o.tf : "";
   $("f-cola").textContent = COLAS[o.c] || "Otros"; $("f-marca").textContent = o.m || "";
   $("f-dto").textContent = p >= 5 && !termin ? "-" + p + "%" : ""; $("f-dto").hidden = !(p >= 5 && !termin);
   $("f-ahora").textContent = euros(ahora);
@@ -41,12 +42,12 @@ function pintarFicha() {
   e.textContent = agotada(o) ? "AGOTADA" : subio(o) ? "OFERTA TERMINADA · HA SUBIDO" : "HA BAJADO DE PRECIO";
   document.querySelector(".ficha-foto").classList.toggle("terminada", termin);
   $("f-etq").innerHTML = [o.mi === "hist" ? '<span class="oro">MÍNIMO HISTÓRICO</span>' : o.mi === "90" ? "<span>MÍN. 3 MESES</span>" : "",
-    o.pr ? "<span>PRIME</span>" : "", ...(o.rs || []).map(x => "<span>" + esc(x) + "</span>")].join("");
+    o.pr ? "<span>PRIME</span>" : "", ...(o.rs || []).filter(x => !/m[ií]n(imo|\.)\s*(hist|3 meses)|^prime$/i.test(x)).map(x => "<span>" + esc(x) + "</span>")].join("");
   const av = [];
   if (o.pc && !cam) av.push('<div class="aviso cupon">Con cupón: ' + euros(o.pc) + "</div>");
   else if (o.dc && !cam) av.push('<div class="aviso cupon">Cupón del ' + Math.round(o.dc) + " % en la página</div>");
   if (o.ti) av.push('<div class="aviso cupon">' + esc(o.ti) + "</div>");
-  if (o.ta) av.push('<div class="aviso">' + esc(o.ta) + "</div>");
+  if (o.ta) av.push('<div class="aviso">' + (/talla/i.test(o.ta) ? "" : "Tallas al mismo precio: ") + esc(o.ta) + "</div>");
   (o.av || []).forEach(a => { if (!/cup[oó]n|talla/i.test(a)) av.push('<div class="aviso">' + esc(a) + "</div>"); });
   $("f-avisos").innerHTML = av.join("");
   const pub = o.dia + "T" + o.t;
