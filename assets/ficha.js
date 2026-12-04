@@ -42,7 +42,8 @@ function pintarFicha() {
   e.className = "estado" + (agotada(o) ? "" : subio(o) ? " sube" : " baja");
   e.textContent = agotada(o) ? "AGOTADA" : subio(o) ? "OFERTA TERMINADA · HA SUBIDO" : "HA BAJADO DE PRECIO";
   document.querySelector(".ficha-foto").classList.toggle("terminada", termin);
-  $("f-etq").innerHTML = [o.mi === "hist" ? '<span class="oro">MÍNIMO HISTÓRICO</span>' : o.mi === "90" ? "<span>MÍN. 3 MESES</span>" : "",
+  $("f-etq").innerHTML = [termin ? (o.mi === "hist" ? "<span>ERA MÍNIMO HISTÓRICO AL PUBLICAR</span>" : o.mi === "90" ? "<span>ERA MÍN. 3 MESES AL PUBLICAR</span>" : "")
+    : o.mi === "hist" ? '<span class="oro">MÍNIMO HISTÓRICO</span>' : o.mi === "90" ? "<span>MÍN. 3 MESES</span>" : "",
     o.pr ? "<span>PRIME</span>" : "", ...(o.rs || []).filter(x => !/m[ií]n(imo|\.)\s*(hist|3 meses)|^prime$/i.test(x)).map(x => "<span>" + esc(x) + "</span>")].join("");
   const av = [];
   if (o.pc && !cam) av.push('<div class="aviso cupon">Con cupón: ' + euros(o.pc) + "</div>");

@@ -167,7 +167,8 @@ footer p{margin:0 0 8px;max-width:820px}
 
   <details class="ultimas" id="ultimas">
     <summary>Ver el listado de las últimas ofertas publicadas</summary>
-    <ul><li><a href="oferta/B0HKSNMH5K.html">Ordenador portátil 14 pulgadas Win 10, 6GB RAM, 64GB SSD, WiFi 6 y 5G, gris</a> <span>199,99 €</span></li>
+    <ul><li><a href="oferta/B08KVNVQN6.html">Olrla 6 ramos de lirios artificiales tacto real, rosa y blanco</a> <span>9,49 €</span></li>
+<li><a href="oferta/B0HKSNMH5K.html">Ordenador portátil 14 pulgadas Win 10, 6GB RAM, 64GB SSD, WiFi 6 y 5G, gris</a> <span>199,99 €</span></li>
 <li><a href="oferta/B0H21HFF42.html">Mochila de viaje para cabina de avión 40x30x20 de 24 L con bolsillo antirrobo, apta para…</a> <span>19,69 €</span></li>
 <li><a href="oferta/B0CWVWTMV7.html">OtterBox Symmetry Cactus Leather correa de reloj para Apple Watch, tacto suave y</a> <span>11,99 €</span></li>
 <li><a href="oferta/B0FJTBKL43.html">Barbie Style Muñeco Ken Fashionista 253 con shorts lavanda y camisa turquesa</a> <span>7,50 €</span></li>
@@ -285,8 +286,7 @@ footer p{margin:0 0 8px;max-width:820px}
 <li><a href="oferta/B0C81HR6JB.html">Avalon Hill HeroQuest La Luna del Terror, expansión de búsqueda para HeroQuest, requiere</a> <span>18,16 €</span></li>
 <li><a href="oferta/B0DH85MD4N.html">The North Face Jester bolso bandolera hombre, gris asfalto/negro, talla única</a> <span>29,40 €</span></li>
 <li><a href="oferta/B00GH7SHIC.html">Scott toallas desechables 5856 secamanos 1 capa, 12 rollos de 147 hojas</a> <span>31,53 €</span></li>
-<li><a href="oferta/B087D23ZBM.html">BLUEAIR purificador de aire Blue Pure Joy S HEPASilent para estancias de hasta 17 m²</a> <span>52,60 €</span></li>
-<li><a href="oferta/B0FFMYSWGN.html">ARNSSIEN cámara de fotos infantil instantánea 1080P con pantalla 2,4&quot; y 7 rollos de papel</a> <span>34,19 €</span></li></ul>
+<li><a href="oferta/B087D23ZBM.html">BLUEAIR purificador de aire Blue Pure Joy S HEPASilent para estancias de hasta 17 m²</a> <span>52,60 €</span></li></ul>
   </details>
 
   <section class="ultimas" id="explorar">
@@ -373,7 +373,8 @@ function aplicar() {
 
 function tarjeta(o) {
   const p = pct(o);
-  const etq = [o.mi === "hist" ? '<span class="oro">MÍNIMO HISTÓRICO</span>' : (o.mi === "90" ? '<span>MÍN. 3 MESES</span>' : ""),
+  const etq = [terminada(o) ? (o.mi === "hist" ? "<span>ERA MÍNIMO HISTÓRICO</span>" : o.mi === "90" ? "<span>ERA MÍN. 3 MESES</span>" : "")
+               : o.mi === "hist" ? '<span class="oro">MÍNIMO HISTÓRICO</span>' : (o.mi === "90" ? '<span>MÍN. 3 MESES</span>' : ""),
                o.pr ? "<span>PRIME</span>" : ""].join("");
   const avisos = [];
   const cam = cambio(o);
