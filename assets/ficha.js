@@ -79,6 +79,11 @@ function pintarGrafica() {
   // precio vigente al inicio de la ventana + cambios dentro
   let previo = pts[0].p; pts.forEach(q => { if (q.t <= desde) previo = q.p; });
   const ventana = [{t: desde, p: previo}, ...pts.filter(q => q.t > desde)];
+  // 04/12/2026 (usuario): el historial de Keepa es el del día de publicar. Si después hemos comprobado en Amazon que el precio ha
+  // cambiado, se añade ese escalón a la hora de la comprobación (si no, la línea seguía plana en el precio de la oferta hasta hoy).
+  const tcT = o.tc ? Date.parse(o.tc) : 0, pubT = Date.parse(o.dia + "T" + o.t);
+  const conCheck = cambio(o) && tcT > Math.max(pts[pts.length - 1].t, pubT, desde);
+  if (conCheck) ventana.push({t: tcT, p: o.pa});
   ventana.push({t: ahoraT, p: ventana[ventana.length - 1].p});
   const W = 800, H = 320, ML = 58, MR = 14, MT = 16, MB = 32;
   const ps = ventana.map(q => q.p);
@@ -132,7 +137,9 @@ function pintarGrafica() {
       ". Keepa no registra los descuentos al tramitar el pedido, por eso el precio de hoy queda por debajo de la línea y del mínimo. " : "") +
     (sus ? "Hoy: " + euros(hoyP) + " con Suscríbete y ahorra" + (o.pk ? " (sin suscripción, " + euros(o.pk) + ")" : "") +
       ". Keepa no registra el precio de Suscríbete y ahorra, por eso el precio de hoy queda por debajo de la línea y del mínimo. " : "") +
-    "Datos desde el " + new Date(primero).toLocaleDateString("es-ES") + ". Precio del vendedor Amazon o del vendedor nuevo más barato. Fuente: Keepa.";
+    "Datos desde el " + new Date(primero).toLocaleDateString("es-ES") + ". Precio del vendedor Amazon o del vendedor nuevo más barato. Fuente: Keepa." +
+    (conCheck ? " El historial de Keepa llega hasta que se publicó la oferta (" + cuandoTxt(o.dia + "T" + o.t) +
+      "); el último escalón es el precio que comprobamos en Amazon " + cuandoTxt(o.tc) + "." : "");
   // cursor
   const tip = $("tip"), cur = $("cur");
   svg.onmousemove = ev => {
