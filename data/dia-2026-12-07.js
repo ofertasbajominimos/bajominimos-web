@@ -1,0 +1,1 @@
+window.__dia("2026-12-07",[{"a":"B0786MJ2W6","t":"00:00","n":"Contour ratón inalámbrico ligero para portátil y PC","i":"https://m.media-amazon.com/images/I/419elB8nTeL.jpg","p":31.79,"b":63.71,"d":50.0,"c":"tecnologia","u":"https://amzlink.to/az0FRxadmsgq7","w":"https://www.amazon.es/dp/B0786MJ2W6?tag=bajominimos_web-21&th=1&psc=1","m":"Contour"}]);
